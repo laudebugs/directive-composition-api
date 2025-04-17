@@ -1,0 +1,79 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>
+      <h2>
+        Planetary Form 🪐
+      </h2>
+    </mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form #planetform="ngForm">
+      <mat-form-field>
+        <mat-label>Pick Reference Planet</mat-label>
+        <mat-select
+          name="referencePlanet"
+          [ngModel]="referencePlanet"
+          (selectionChange)="referencePlanet = $event.value; planetform.controls['planet'].reset()"
+        >
+          <mat-option *ngFor="let planet of planets" [value]="planet">
+            {{ planet.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="example-full-width">
+        <mat-label>Choose Planet Further from the Sun than {{referencePlanet.name}}</mat-label>
+        <input
+          matInput
+          ngModel
+          name="planet"
+          [value]="planet?.name"
+          #planetInput
+          [matAutocomplete]="planetAutoComplete"
+          (ngModelChange)="setPlanet($event)"
+          #autocomplete="autocompleteInput"
+          autocompleteInput
+          required
+          [isFurtherAwayAndValid]="referencePlanet"
+          [selectAndPreview]="planet!"
+          [selectPreviewTemplate]="PlanetPreview"
+        >
+        <mat-autocomplete
+            #planetAutoComplete="matAutocomplete"
+            [displayWith]="displayWith"
+            (optionSelected)="planet = $event.option.value"
+          >
+          @for (planet of filterPlanets(autocomplete.autoCompleteValue); track $index) {
+            <mat-option [value]="planet" >
+              {{ planet.name }}
+            </mat-option>
+          }
+        </mat-autocomplete>
+        @if (planetform.controls['planet']?.hasError('required')) {
+          <mat-error>Planet is required</mat-error>
+        }
+        @if(planetform.controls['planet']?.hasError('isNotFurtherThanReference')){
+          <mat-error>The planet is not further from the sun than {{referencePlanet.name}}</mat-error>
+        }
+        @if(planetform.controls['planet']?.hasError('invalidPlanet')){
+          <mat-error>Not valid</mat-error>
+        }
+      </mat-form-field>
+    </form>
+
+  </mat-card-content>
+</mat-card>
+
+
+<ng-template #PlanetPreview let-planet="planet">
+  @if(planet) {
+    <div class="planet-preview" [pinSomewhere]="true">
+      <img
+        [src]="planet?.imageUrl"
+        alt="{{ planet?.name }}"
+        class="planet-image"
+      />
+    </div>
+  }
+</ng-template>

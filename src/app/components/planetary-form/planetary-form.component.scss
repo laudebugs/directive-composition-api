@@ -1,0 +1,18 @@
+:host {
+  --mdc-elevated-card-container-color: #212122;
+}
+
+mat-card-content {
+  padding: 1em;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1;
+}
+
+form {
+  display: flex;
+  gap: 1em;
+  flex-direction: column;
+  width: 400px;
+}

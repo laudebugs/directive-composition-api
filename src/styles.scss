@@ -1,0 +1,59 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+@use './assets/palette' as palette;
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+@include mat.elevation-classes();
+@include mat.app-background();
+
+$theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: palette.$primary,
+  ),
+  typography: (
+    brand-family: 'Open Sans, sans-serif',
+    bold-weight: 900
+  ),
+  // density: (
+  //   scale: -2
+  // ),
+));
+
+// Emit theme-dependent styles for common features used across multiple components.
+
+// Emit styles for MatButton based on `$my-theme`. Because the configuration
+// passed to `define-light-theme` omits typography, `button-theme` will not
+// emit any typography styles.
+// @include mat.button-theme($theme);
+
+$base: ((
+  color: (
+    theme-type: light,
+    primary: palette.$primary,
+  ),
+  typography: (
+    brand-family: 'Open Sans, sans-serif',
+    bold-weight: 900
+  ),
+  density: (
+    scale: -2
+  ),
+));
+
+html {
+  // Apply the base theme at the root, so it will be inherited by the whole app.
+  @include mat.all-component-themes($theme);
+  // @include mat.core-theme($theme);
+
+  // @include mat.button-base($theme);
+  --mdc-outlined-button-container-shape: 4px;
+  --mdc-unelevated-button-container-shape: 4px;
+  --mdc-filled-button-container-shape: 4px;
+  --mat-autocomplete-background-color:  var(--mat-app-background-color);
+  --mat-select-panel-background-color:  var(--mat-app-background-color);
+  --mat-sidenav-content-background-color: #161216;
+  --mat-select-panel-background-color: rgb(33,33,34);
+  --mat-autocomplete-background-color: rgb(33,33,34);
+}
